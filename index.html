@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WrenchSpeak</title>
+
+  <script>
+    const android =
+      "https://play.google.com/store/apps/details?id=com.wrenchspeak.app&pcampaignid=web_share";
+
+    const ios =
+      "https://apps.apple.com/us/app/wrenchspeak/id6774384185";
+
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+    if (/android/i.test(ua)) {
+      window.location.replace(android);
+    } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      window.location.replace(ios);
+    } else {
+      // Default (Desktop)
+      window.location.replace(android);
+    }
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
