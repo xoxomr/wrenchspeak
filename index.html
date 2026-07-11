@@ -4,78 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WrenchSpeak</title>
-
-<style>
-body{
-    margin:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    font-family:Arial,sans-serif;
-    background:#111;
-    color:#fff;
-    text-align:center;
-}
-.container{
-    max-width:400px;
-}
-.loader{
-    width:50px;
-    height:50px;
-    border:5px solid #333;
-    border-top:5px solid #ff9800;
-    border-radius:50%;
-    margin:20px auto;
-    animation:spin 1s linear infinite;
-}
-@keyframes spin{
-    100%{transform:rotate(360deg);}
-}
-a{
-    display:block;
-    margin:10px;
-    padding:12px;
-    background:#ff9800;
-    color:#fff;
-    text-decoration:none;
-    border-radius:8px;
-}
-</style>
 </head>
-
 <body>
-
-<div class="container">
-<h1>WrenchSpeak</h1>
-<p>Redirecting...</p>
-<div class="loader"></div>
-</div>
 
 <script>
 const ios = "https://apps.apple.com/us/app/wrenchspeak/id6774384185";
 const android = "https://play.google.com/store/apps/details?id=com.wrenchspeak.app&pcampaignid=web_share";
 
-const ua = navigator.userAgent || navigator.vendor || window.opera;
+const ua = navigator.userAgent;
+const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(ua);
 
-setTimeout(function(){
-
-if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-    window.location.href = ios;
+if (isIOS) {
+    window.location.replace(ios);
+} else if (isAndroid) {
+    window.location.replace(android);
+} else {
+    window.location.replace(android);
 }
-else if (/Android/i.test(ua)) {
-    window.location.href = android;
-}
-else{
-    document.body.innerHTML = `
-    <div style="text-align:center;font-family:Arial;padding:30px">
-    <h2>Choose Your Platform</h2>
-    <a href="${ios}">Download for iPhone</a>
-    <a href="${android}">Download for Android</a>
-    </div>`;
-}
-
-},1000);
 </script>
 
 </body>
